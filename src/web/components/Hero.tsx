@@ -111,7 +111,7 @@ export function Hero() {
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="material-symbols-outlined text-sage text-[16px]">check_circle</span>
-                Benjamin Moore &amp; SW
+                Owner On Every Job
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="material-symbols-outlined text-sage text-[16px]">check_circle</span>
