@@ -9,7 +9,7 @@ export function ServicesGrid() {
             What We Do Best
           </span>
           <h2 className="text-[24px] sm:text-[30px] font-bold text-text-charcoal mt-1">
-            Honest, High-Quality Services
+            Honest, Dependable Services
           </h2>
           <p className="text-[14.5px] sm:text-[15.5px] text-text-muted mt-1.5">
             Dependable craftsmanship designed to protect your investment and brighten your daily

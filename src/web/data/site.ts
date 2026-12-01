@@ -36,14 +36,14 @@ export const SERVICES: ServiceItem[] = [
     title: 'Interior Walls & Ceilings',
     description:
       'Smooth, even coats & crisp cut lines. We patch small holes, fix drywall blemishes, and apply durable, washable paint that looks brand new for years.',
-    tags: ['Flawless Cut-Lines', 'Hole Patching Included', 'Washable Finishes'],
+    tags: ['Flawless Cut Lines', 'Hole Patching Included', 'Washable Finishes'],
   },
   {
     id: 'trim-doors',
     icon: 'door_front',
     title: 'Trim, Doors & Baseboards',
     description:
-      'Durable, scuff-resistant finishes. Crisp satin or semi-gloss detailing that frames every room with clean architectural definition.',
+      'Durable finishes built to resist scuffs. Crisp satin or semigloss detailing that frames every room with clean architectural definition.',
     tags: ['Enamel Baseboards', 'Window Casings', 'Solid Wood Doors'],
   },
   {
@@ -51,11 +51,11 @@ export const SERVICES: ServiceItem[] = [
     icon: 'countertops',
     title: 'Kitchen Cabinet Refresh',
     description:
-      'Factory-smooth look at a fraction of remodeling costs. High-durability spray finish in popular modern tones like sage, greige, or warm white.',
+      'A smooth factory finish at a fraction of remodeling costs. Durable spray coatings in popular modern tones like sage, greige, or warm white.',
     tags: ['No Brush Marks', 'Durable Urethane', 'Save Thousands vs New'],
     image: {
       src: '/images/kitchen-cabinets.jpg',
-      alt: 'Close-up of custom fluted kitchen cabinetry refinished in smooth satin warm greige lacquer with brushed bronze hardware',
+      alt: 'Detailed view of custom fluted kitchen cabinetry refinished in smooth satin warm greige lacquer with brushed bronze hardware',
     },
   },
 ];
@@ -71,7 +71,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     step: 1,
     title: 'Free Walkthrough & Clear Quote',
     description:
-      'No hidden fees, accurate upfront estimate, zero pressure. Antonio will review your space, discuss lighting, and provide an all-inclusive number.',
+      'No hidden fees, accurate upfront estimate, zero pressure. Antonio will review your space, discuss lighting, and provide one clear total price.',
   },
   {
     step: 2,

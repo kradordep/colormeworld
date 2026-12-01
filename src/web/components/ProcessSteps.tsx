@@ -12,7 +12,7 @@ export function ProcessSteps() {
             How It Works
           </span>
           <h2 className="text-[24px] sm:text-[30px] font-bold text-text-charcoal mt-1">
-            Our 3-Step No-Stress Process
+            Our Simple 3 Step Process
           </h2>
           <p className="text-[14.5px] sm:text-[15.5px] text-text-muted mt-1.5">
             We respect your home and schedule from beginning to end.

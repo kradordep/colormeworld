@@ -20,7 +20,7 @@ export function Hero() {
           </h1>
 
           <p className="text-[15px] sm:text-[17px] leading-relaxed text-text-muted mb-5 lg:mb-6 font-normal max-w-xl">
-            Transform your home without the stress. Expect neat prep work, on-time arrival, and a spotless
+            Transform your home without the stress. Expect neat prep work, punctual arrival, and a spotless
             cleanup every single time.
           </p>
 

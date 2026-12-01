@@ -15,7 +15,7 @@ export function Footer() {
         </div>
 
         <p className="text-[12.5px] max-w-md mx-auto leading-relaxed mb-4">
-          Dependable craftsmanship, friendly communication, and spotless homes. Owner-operated by{' '}
+          Dependable craftsmanship, friendly communication, and spotless homes. Owned and operated by{' '}
           {BUSINESS.ownerName}.
         </p>
 
