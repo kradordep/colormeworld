@@ -189,7 +189,7 @@ async function handleQuoteSubmission(request: Request, env: Env): Promise<Respon
   const fieldErrors: Record<string, string> = {};
 
   if (name.length < 2 || name.length > 120) {
-    fieldErrors.name = 'Please enter your full name (2–120 characters).';
+    fieldErrors.name = 'Please enter your full name (between 2 and 120 characters).';
   }
 
   const digits = phone.replace(/\D/g, '');
@@ -239,7 +239,7 @@ async function handleQuoteSubmission(request: Request, env: Env): Promise<Respon
   const toAddress = env.QUOTE_TO_EMAIL || BUSINESS_EMAIL;
 
   const textBody = [
-    'New Free Estimate Request — Color Me World',
+    'New Free Estimate Request | Color Me World',
     '',
     `Customer: ${name}`,
     `Phone: ${phone}`,
@@ -263,7 +263,7 @@ async function handleQuoteSubmission(request: Request, env: Env): Promise<Respon
         from: fromAddress,
         to: [toAddress],
         reply_to: email,
-        subject: `New Quote Request: ${projectType} — ${name} (${zipCode})`,
+        subject: `New Quote Request: ${projectType} from ${name} (${zipCode})`,
         html: renderLeadEmailHtml({ name, phone, email, projectType, zipCode, notes }),
         text: textBody,
       }),

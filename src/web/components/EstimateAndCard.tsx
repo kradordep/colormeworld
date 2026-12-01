@@ -318,7 +318,7 @@ export function EstimateAndCard({ selectedColorNote }: EstimateAndCardProps) {
             </button>
 
             <p className="text-center text-[11.5px] text-text-muted">
-              Privacy respected. Direct communication with {BUSINESS.ownerFirstName}—no pushy
+              Privacy respected. You&apos;ll hear directly from {BUSINESS.ownerFirstName}, with no pushy
               sales calls ever.
             </p>
           </form>

@@ -20,8 +20,8 @@ export function Hero() {
           </h1>
 
           <p className="text-[15px] sm:text-[17px] leading-relaxed text-text-muted mb-5 lg:mb-6 font-normal max-w-xl">
-            Transform your home without the stress. Neat prep work, on-time arrival, and a spotless
-            cleanup—every single time.
+            Transform your home without the stress. Expect neat prep work, on-time arrival, and a spotless
+            cleanup every single time.
           </p>
 
           {/* Mobile Hero Photo (shown inline on mobile, moved to right column on lg+) */}
@@ -36,7 +36,7 @@ export function Hero() {
               <div className="flex items-center gap-1.5 min-w-0">
                 <span className="w-2 h-2 rounded-full bg-sage shrink-0" />
                 <span className="text-[12px] font-medium text-text-charcoal truncate">
-                  Residential Interior — Warm Alabaster &amp; Sage Accent
+                  Residential Interior: Warm Alabaster &amp; Sage Accent
                 </span>
               </div>
               <span className="text-[11px] font-semibold text-sage bg-white px-2 py-0.5 rounded-md border border-sand-border shrink-0">
@@ -134,7 +134,7 @@ export function Hero() {
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-sage" />
                 <span className="text-[13px] font-medium text-text-charcoal">
-                  Residential Interior — Warm Alabaster &amp; Sage Accent
+                  Residential Interior: Warm Alabaster &amp; Sage Accent
                 </span>
               </div>
               <span className="text-[11px] font-semibold text-sage bg-white px-2.5 py-0.5 rounded-md border border-sand-border">
