@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #FAFAF8;
+  --color-surface-sand: #F3F1EC;
+  --color-surface-nested: #ECE9E2;
+  --color-sand-border: #E5E0D8;
+  --color-text-charcoal: #22252A;
+  --color-text-muted: #5C636E;
+  --color-sage: #4A6B5D;
+  --color-sage-dark: #3D594D;
+  --color-sage-light: #E9F0EC;
+  --color-terracotta: #D97736;
+  --color-terracotta-hover: #C36427;
+
+  --font-sans: "Plus Jakarta Sans", "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #FAFAF8;
+    color: #22252A;
+    font-family: var(--font-sans);
+    overscroll-behavior-y: none;
+  }
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.material-fill {
+  font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+}
