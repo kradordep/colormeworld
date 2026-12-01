@@ -163,3 +163,52 @@ export const PROJECT_TYPES = [
   'Trim, Doors & Baseboards',
   'Single Room / Accent Wall',
 ] as const;
+
+export const SERVICE_AREA_CITIES = [
+  'Santa Ana',
+  'Costa Mesa',
+  'Irvine',
+  'Newport Beach',
+  'Tustin',
+  'Orange',
+  'Huntington Beach',
+  'Laguna Beach',
+  'Mission Viejo',
+  'Lake Forest',
+  'Anaheim',
+  'Fullerton',
+] as const;
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export const FAQS: FaqItem[] = [
+  {
+    question:
+      'How long does interior house painting or kitchen cabinet refinishing take in Orange County?',
+    answer:
+      "Most single rooms and accent walls are completed in one day, while a full home interior in Orange County typically takes two to four days depending on square footage and ceiling height. Kitchen cabinet refinishing usually takes three to five days so doors and drawers can be properly cleaned, sanded, primed, sprayed, and cured to a smooth factory finish. Antonio gives you an exact schedule during your free walkthrough so you can plan around your family's routine.",
+  },
+  {
+    question: 'What surface prep and dust protection are included before you start painting?',
+    answer:
+      'Every project begins with thorough protection of your home before a single paint can is opened. Floors are covered with clean drop cloths, furniture is shifted and wrapped in plastic sheeting, and hardware, outlet covers, and baseboards are carefully masked. We also patch nail holes, sand minor drywall blemishes, and caulk trim seams so the finished coats look crisp and even.',
+  },
+  {
+    question: 'Do you use low VOC or zero VOC paints that are safe for families and pets?',
+    answer:
+      'Yes, Color Me World regularly uses premium low VOC and zero VOC interior paints from Benjamin Moore and Sherwin Williams. These modern formulas dry quickly with minimal odor, making them ideal for occupied family homes, bedrooms, nurseries, and kitchens. Antonio helps you choose the right washable sheen for each room during your estimate.',
+  },
+  {
+    question: 'Which Orange County cities does Color Me World serve?',
+    answer:
+      'Color Me World serves homeowners throughout Orange County, California, including Santa Ana, Costa Mesa, Irvine, Newport Beach, Tustin, Orange, Huntington Beach, Laguna Beach, Mission Viejo, Lake Forest, Anaheim, and Fullerton. If you live in a neighboring Orange County community, call or text Antonio at (949) 350-1552 to confirm availability for your home.',
+  },
+  {
+    question: 'How do I get a free painting estimate from Antonio Rodriguez?',
+    answer:
+      'You can request a free estimate using the quote form on this page, or text photos of your rooms or cabinets directly to Antonio at (949) 350-1552 for a fast ballpark range. Antonio personally conducts every walkthrough, answers your color and finish questions, and provides one clear upfront price with no hidden fees.',
+  },
+];

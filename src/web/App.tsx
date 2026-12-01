@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ColorSwatches } from './components/ColorSwatches';
 import { EstimateAndCard } from './components/EstimateAndCard';
+import { FAQSection } from './components/FAQSection';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
@@ -21,6 +22,7 @@ export function App() {
         <ServicesGrid />
         <ProcessSteps />
         <ColorSwatches onSelectForQuote={setSelectedColorNote} />
+        <FAQSection />
         <EstimateAndCard selectedColorNote={selectedColorNote} />
       </main>
       <Footer />
