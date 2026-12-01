@@ -37,6 +37,10 @@ export const SERVICES: ServiceItem[] = [
     description:
       'Smooth, even coats & crisp cut lines. We patch small holes, fix drywall blemishes, and apply durable, washable paint that looks brand new for years.',
     tags: ['Flawless Cut Lines', 'Hole Patching Included', 'Washable Finishes'],
+    image: {
+      src: '/images/interior-walls.jpg',
+      alt: 'Bright freshly painted modern California living room with warm white walls, crisp ceiling cut lines, morning sunlight on hardwood floors, and clean minimalist furniture',
+    },
   },
   {
     id: 'trim-doors',
@@ -45,6 +49,10 @@ export const SERVICES: ServiceItem[] = [
     description:
       'Durable finishes built to resist scuffs. Crisp satin or semigloss detailing that frames every room with clean architectural definition.',
     tags: ['Enamel Baseboards', 'Window Casings', 'Solid Wood Doors'],
+    image: {
+      src: '/images/trim-doors.jpg',
+      alt: 'Architectural interior detail of freshly painted crisp satin white baseboards, window casing, and a solid wood interior door framing a warm neutral wall in soft natural daylight',
+    },
   },
   {
     id: 'kitchen-cabinets',
