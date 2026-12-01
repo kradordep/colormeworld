@@ -38,7 +38,7 @@ export function MeetAntonio() {
 
         <p className="text-[14.5px] sm:text-[15.5px] text-text-charcoal leading-relaxed mb-5">
           &ldquo;I treat every house like my own home. When you hire {BUSINESS.companyName}, you work
-          directly with me—clear communication, honest pricing, and meticulous care from the first
+          directly with me clear communication, honest pricing, and meticulous care from the first
           swatch to the final vacuum.&rdquo;
         </p>
 
