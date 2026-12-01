@@ -199,7 +199,7 @@ export const FAQS: FaqItem[] = [
   {
     question: 'Do you use low VOC or zero VOC paints that are safe for families and pets?',
     answer:
-      'Yes, Color Me World regularly uses premium low VOC and zero VOC interior paints from Benjamin Moore and Sherwin Williams. These modern formulas dry quickly with minimal odor, making them ideal for occupied family homes, bedrooms, nurseries, and kitchens. Antonio helps you choose the right washable sheen for each room during your estimate.',
+      'Yes, Color Me World regularly uses premium low VOC and zero VOC interior paints from trusted professional paint brands. These modern formulas dry quickly with minimal odor, making them ideal for occupied family homes, bedrooms, nurseries, and kitchens. Antonio helps you choose the right washable sheen for each room during your estimate.',
   },
   {
     question: 'Which Orange County cities does Color Me World serve?',
