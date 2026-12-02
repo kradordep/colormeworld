@@ -340,9 +340,12 @@ export function EstimateAndCard({ selectedColorNote }: EstimateAndCardProps) {
             </div>
 
             <div className="flex items-center gap-3.5 mb-5">
-              <div className="w-13 h-13 rounded-xl bg-sage text-white flex items-center justify-center font-bold text-[19px] shrink-0 shadow-xs">
-                {BUSINESS.ownerInitials}
-              </div>
+              <img
+                src="/images/antonio-portrait.jpg"
+                alt="Antonio Rodriguez, owner of Color Me World"
+                className="w-14 h-14 rounded-xl object-cover object-top border border-sand-border shrink-0 shadow-xs"
+                loading="lazy"
+              />
               <div>
                 <h3 className="text-[18px] font-bold text-text-charcoal leading-tight">
                   {BUSINESS.ownerName}

@@ -9,9 +9,12 @@ export function MeetAntonio() {
       <div className="max-w-4xl mx-auto p-5 sm:p-7 rounded-2xl bg-white border border-sand-border shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
           <div className="flex items-center gap-3.5">
-            <div className="w-14 h-14 rounded-full bg-sage-light text-sage border-2 border-sage/30 flex items-center justify-center font-bold text-xl shrink-0">
-              {BUSINESS.ownerInitials}
-            </div>
+            <img
+              src="/images/antonio-portrait.jpg"
+              alt="Antonio Rodriguez, owner and lead painter at Color Me World"
+              className="w-16 h-16 rounded-full object-cover object-top border-2 border-sage/30 shrink-0 shadow-xs"
+              loading="lazy"
+            />
             <div>
               <div className="flex items-center flex-wrap gap-2">
                 <h2 className="text-[18px] sm:text-[20px] font-bold text-text-charcoal">
