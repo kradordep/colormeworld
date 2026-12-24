@@ -1,0 +1,54 @@
+name: Sync Roadmap HQ
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Log activity to Roadmap HQ
+        env:
+          ROADMAP_HQ_URL: ${{ secrets.ROADMAP_HQ_URL }}
+          ROADMAP_HQ_TOKEN: ${{ secrets.ROADMAP_HQ_TOKEN }}
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+        run: |
+          node -e '
+            const baseUrl = (process.env.ROADMAP_HQ_URL || "").replace(/\/+$/, "");
+            if (!baseUrl) {
+              console.error("Missing ROADMAP_HQ_URL secret");
+              process.exit(1);
+            }
+            const firstLine = (process.env.COMMIT_MSG || "Manual activity sync").split("\n")[0].trim();
+            const payload = {
+              slug: "colormeworld",
+              actor: "github-action",
+              summary: firstLine,
+            };
+            const headers = { "Content-Type": "application/json" };
+            if (process.env.ROADMAP_HQ_TOKEN) {
+              headers.Authorization = `Bearer ${process.env.ROADMAP_HQ_TOKEN}`;
+            }
+            fetch(`${baseUrl}/api/sync`, {
+              method: "POST",
+              headers,
+              body: JSON.stringify(payload),
+            }).then(async (res) => {
+              const data = await res.json().catch(() => ({}));
+              if (!res.ok) {
+                console.error("Sync failed:", res.status, data);
+                process.exit(1);
+              }
+              console.log("Synced:", data);
+            }).catch((err) => {
+              console.error("Sync error:", err);
+              process.exit(1);
+            });
+          '
