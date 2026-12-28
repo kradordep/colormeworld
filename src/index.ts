@@ -1,9 +1,18 @@
-export interface Env {
-  ASSETS: Fetcher;
-  RESEND_API_KEY?: string;
-  QUOTE_FROM_EMAIL?: string;
-  QUOTE_TO_EMAIL?: string;
-}
+import { handleAdminLogin, handleAdminLogout } from './worker/auth';
+import {
+  handleAdminAnalyzePhotos,
+  handleAdminCreateProject,
+  handleAdminDeleteProject,
+  handleAdminListProjects,
+  handleAdminSession,
+  handleAdminUpdateProject,
+  handleAdminUpdateSiteSettings,
+  handleAdminUploadPhoto,
+  handlePublicProjects,
+  handlePublicSiteSettings,
+  handleServePhoto,
+} from './worker/projects';
+import type { Env } from './worker/types';
 
 interface QuotePayload {
   name?: unknown;
@@ -300,7 +309,8 @@ async function handleQuoteSubmission(request: Request, env: Env): Promise<Respon
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
-    const normalizedPath = url.pathname.toLowerCase().replace(/\/+$/, '') || '/';
+    const rawPath = url.pathname.replace(/\/+$/, '') || '/';
+    const normalizedPath = rawPath.toLowerCase();
 
     if (normalizedPath === '/contact.vcf' || normalizedPath === '/tony.vcf') {
       if (request.method !== 'GET' && request.method !== 'HEAD') {
@@ -314,6 +324,51 @@ export default {
 
     if (normalizedPath === '/api/quote') {
       return handleQuoteSubmission(request, env);
+    }
+
+    // Public project gallery & live site settings
+    if (normalizedPath === '/api/projects') {
+      return handlePublicProjects(request, env);
+    }
+    if (normalizedPath === '/api/site-settings') {
+      return handlePublicSiteSettings(request, env);
+    }
+    if (normalizedPath.startsWith('/api/photos/')) {
+      return handleServePhoto(request, env, rawPath.slice('/api/photos/'.length));
+    }
+
+    // Admin authentication & session
+    if (normalizedPath === '/api/admin/session') {
+      return handleAdminSession(request, env);
+    }
+    if (normalizedPath === '/api/admin/login') {
+      return handleAdminLogin(request, env);
+    }
+    if (normalizedPath === '/api/admin/logout') {
+      return handleAdminLogout(request);
+    }
+
+    // Admin project & settings API
+    if (normalizedPath === '/api/admin/projects') {
+      if (request.method === 'GET') return handleAdminListProjects(request, env);
+      if (request.method === 'POST') return handleAdminCreateProject(request, env);
+      return jsonResponse({ ok: false, error: 'Method not allowed' }, 405, { Allow: 'GET, POST' });
+    }
+    if (normalizedPath.startsWith('/api/admin/projects/')) {
+      const id = decodeURIComponent(rawPath.slice('/api/admin/projects/'.length));
+      if (!id) return jsonResponse({ ok: false, error: 'Missing project ID.' }, 400);
+      if (request.method === 'PATCH') return handleAdminUpdateProject(request, env, id);
+      if (request.method === 'DELETE') return handleAdminDeleteProject(request, env, id);
+      return jsonResponse({ ok: false, error: 'Method not allowed' }, 405, { Allow: 'PATCH, DELETE' });
+    }
+    if (normalizedPath === '/api/admin/upload') {
+      return handleAdminUploadPhoto(request, env);
+    }
+    if (normalizedPath === '/api/admin/analyze-photos') {
+      return handleAdminAnalyzePhotos(request, env);
+    }
+    if (normalizedPath === '/api/admin/site-settings') {
+      return handleAdminUpdateSiteSettings(request, env);
     }
 
     return env.ASSETS.fetch(request);

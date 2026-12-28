@@ -35,6 +35,36 @@ const INITIAL_FORM: FormState = {
 export function EstimateAndCard({ selectedColorNote }: EstimateAndCardProps) {
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [status, setStatus] = useState<SubmitStatus>({ state: 'idle' });
+  const [availabilityBadge, setAvailabilityBadge] = useState('Available This Week');
+  const [availabilityEnabled, setAvailabilityEnabled] = useState(true);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/api/site-settings')
+      .then((res) => (res.ok ? res.json() : null))
+      .then(
+        (
+          data: {
+            ok?: boolean;
+            settings?: { availabilityBadge?: string; availabilityEnabled?: boolean };
+          } | null,
+        ) => {
+          if (cancelled || !data?.ok || !data.settings) return;
+          if (typeof data.settings.availabilityBadge === 'string' && data.settings.availabilityBadge.trim()) {
+            setAvailabilityBadge(data.settings.availabilityBadge.trim());
+          }
+          if (typeof data.settings.availabilityEnabled === 'boolean') {
+            setAvailabilityEnabled(data.settings.availabilityEnabled);
+          }
+        },
+      )
+      .catch(() => {
+        // Keep default badge silently when offline or unconfigured
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     if (!selectedColorNote) return;
@@ -334,9 +364,11 @@ export function EstimateAndCard({ selectedColorNote }: EstimateAndCardProps) {
                   Digital Business Card
                 </span>
               </div>
-              <span className="text-[11px] font-semibold text-sage bg-sage-light px-2.5 py-0.5 rounded-full border border-sage/20">
-                Available This Week
-              </span>
+              {availabilityEnabled && (
+                <span className="text-[11px] font-semibold text-sage bg-sage-light px-2.5 py-0.5 rounded-full border border-sage/20">
+                  {availabilityBadge}
+                </span>
+              )}
             </div>
 
             <div className="flex items-center gap-3.5 mb-5">

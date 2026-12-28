@@ -8,6 +8,7 @@ import { Hero } from './components/Hero';
 import { MeetAntonio } from './components/MeetAntonio';
 import { MobileActionBar } from './components/MobileActionBar';
 import { ProcessSteps } from './components/ProcessSteps';
+import { RecentProjects } from './components/RecentProjects';
 import { ServicesGrid } from './components/ServicesGrid';
 
 export function App() {
@@ -20,6 +21,7 @@ export function App() {
         <Hero />
         <MeetAntonio />
         <ServicesGrid />
+        <RecentProjects />
         <ProcessSteps />
         <ColorSwatches onSelectForQuote={setSelectedColorNote} />
         <FAQSection />
