@@ -42,6 +42,7 @@ interface SiteSettings {
 }
 
 const CUSTOM_CITY_OPTION = '__custom__';
+const CUSTOM_SERVICE_OPTION = '__custom_service__';
 
 export function AdminApp() {
   const [loading, setLoading] = useState(true);
@@ -60,7 +61,8 @@ export function AdminApp() {
   const [title, setTitle] = useState('');
   const [cityChoice, setCityChoice] = useState<string>('Irvine');
   const [customCity, setCustomCity] = useState('');
-  const [serviceType, setServiceType] = useState<string>(PROJECT_TYPES[0]);
+  const [serviceChoice, setServiceChoice] = useState<string>(PROJECT_TYPES[0]);
+  const [customService, setCustomService] = useState('');
   const [description, setDescription] = useState('');
   const [beforeAlt, setBeforeAlt] = useState('');
   const [afterAlt, setAfterAlt] = useState('');
@@ -76,10 +78,17 @@ export function AdminApp() {
   const [projects, setProjects] = useState<AdminProject[]>([]);
   const [projectsLoading, setProjectsLoading] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
-  const [editDraft, setEditDraft] = useState<{ title: string; city: string; serviceType: string; description: string }>({
+  const [editDraft, setEditDraft] = useState<{
+    title: string;
+    city: string;
+    serviceChoice: string;
+    customService: string;
+    description: string;
+  }>({
     title: '',
     city: '',
-    serviceType: '',
+    serviceChoice: PROJECT_TYPES[0],
+    customService: '',
     description: '',
   });
   const [busyProjectId, setBusyProjectId] = useState<string | null>(null);
@@ -253,7 +262,18 @@ export function AdminApp() {
 
       const s = data.suggestion;
       if (s.title) setTitle(s.title);
-      if (s.serviceType) setServiceType(s.serviceType);
+      if (s.serviceType) {
+        const matchedService = PROJECT_TYPES.find(
+          (t) => t.toLowerCase() === s.serviceType.toLowerCase(),
+        );
+        if (matchedService) {
+          setServiceChoice(matchedService);
+          setCustomService('');
+        } else {
+          setServiceChoice(CUSTOM_SERVICE_OPTION);
+          setCustomService(s.serviceType);
+        }
+      }
       if (s.description) setDescription(s.description);
       if (s.beforeAlt) setBeforeAlt(s.beforeAlt);
       if (s.afterAlt) setAfterAlt(s.afterAlt);
@@ -309,12 +329,17 @@ export function AdminApp() {
     setFormMessage(null);
 
     const resolvedCity = cityChoice === CUSTOM_CITY_OPTION ? customCity.trim() : cityChoice;
+    const resolvedServiceType =
+      serviceChoice === CUSTOM_SERVICE_OPTION ? customService.trim() : serviceChoice;
     if (!afterPhoto) {
       setFormMessage({ type: 'error', text: 'Please add an After photo before publishing.' });
       return;
     }
-    if (!title.trim() || !resolvedCity || !description.trim()) {
-      setFormMessage({ type: 'error', text: 'Please fill in the title, city, and description.' });
+    if (!title.trim() || !resolvedCity || !resolvedServiceType || !description.trim()) {
+      setFormMessage({
+        type: 'error',
+        text: 'Please fill in the title, city, service type, and description.',
+      });
       return;
     }
 
@@ -329,7 +354,7 @@ export function AdminApp() {
         body: JSON.stringify({
           title: title.trim(),
           city: resolvedCity,
-          serviceType,
+          serviceType: resolvedServiceType,
           description: description.trim(),
           beforeImageKey,
           afterImageKey,
@@ -351,6 +376,8 @@ export function AdminApp() {
       setOwnerNotes('');
       setTitle('');
       setCustomCity('');
+      setServiceChoice(PROJECT_TYPES[0]);
+      setCustomService('');
       setDescription('');
       setBeforeAlt('');
       setAfterAlt('');
@@ -404,17 +431,29 @@ export function AdminApp() {
   }
 
   function startEditing(project: AdminProject) {
+    const matchedService = PROJECT_TYPES.find((t) => t === project.serviceType);
     setEditingId(project.id);
     setEditDraft({
       title: project.title,
       city: project.city,
-      serviceType: project.serviceType,
+      serviceChoice: matchedService ?? CUSTOM_SERVICE_OPTION,
+      customService: matchedService ? '' : project.serviceType,
       description: project.description,
     });
   }
 
   async function saveEdit(id: string) {
-    await patchProject(id, editDraft);
+    const resolvedServiceType =
+      editDraft.serviceChoice === CUSTOM_SERVICE_OPTION
+        ? editDraft.customService.trim()
+        : editDraft.serviceChoice;
+    if (!resolvedServiceType) return;
+    await patchProject(id, {
+      title: editDraft.title,
+      city: editDraft.city,
+      serviceType: resolvedServiceType,
+      description: editDraft.description,
+    });
     setEditingId(null);
   }
 
@@ -913,8 +952,8 @@ export function AdminApp() {
                 </label>
                 <select
                   id="proj-service"
-                  value={serviceType}
-                  onChange={(e) => setServiceType(e.target.value)}
+                  value={serviceChoice}
+                  onChange={(e) => setServiceChoice(e.target.value)}
                   className="w-full h-11 px-3 rounded-xl border border-sand-border bg-surface text-[14px] text-text-charcoal focus:border-sage focus:ring-2 focus:ring-sage/15 outline-none"
                 >
                   {PROJECT_TYPES.map((type) => (
@@ -922,7 +961,18 @@ export function AdminApp() {
                       {type}
                     </option>
                   ))}
+                  <option value={CUSTOM_SERVICE_OPTION}>Other Service...</option>
                 </select>
+                {serviceChoice === CUSTOM_SERVICE_OPTION && (
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g. Exterior Painting or Drywall Repair"
+                    value={customService}
+                    onChange={(e) => setCustomService(e.target.value)}
+                    className="mt-2 w-full h-11 px-3.5 rounded-xl border border-sand-border bg-surface text-[14px] text-text-charcoal focus:border-sage outline-none"
+                  />
+                )}
               </div>
 
               <div className="sm:col-span-2">
@@ -1033,8 +1083,10 @@ export function AdminApp() {
                                 className="w-full h-10 px-3 rounded-lg border border-sand-border bg-surface text-[13.5px]"
                               />
                               <select
-                                value={editDraft.serviceType}
-                                onChange={(e) => setEditDraft({ ...editDraft, serviceType: e.target.value })}
+                                value={editDraft.serviceChoice}
+                                onChange={(e) =>
+                                  setEditDraft({ ...editDraft, serviceChoice: e.target.value })
+                                }
                                 className="w-full h-10 px-2.5 rounded-lg border border-sand-border bg-surface text-[13px]"
                               >
                                 {PROJECT_TYPES.map((type) => (
@@ -1042,8 +1094,21 @@ export function AdminApp() {
                                     {type}
                                   </option>
                                 ))}
+                                <option value={CUSTOM_SERVICE_OPTION}>Other Service...</option>
                               </select>
                             </div>
+                            {editDraft.serviceChoice === CUSTOM_SERVICE_OPTION && (
+                              <input
+                                type="text"
+                                required
+                                placeholder="e.g. Exterior Painting or Drywall Repair"
+                                value={editDraft.customService}
+                                onChange={(e) =>
+                                  setEditDraft({ ...editDraft, customService: e.target.value })
+                                }
+                                className="w-full h-10 px-3 rounded-lg border border-sand-border bg-surface text-[13.5px]"
+                              />
+                            )}
                             <textarea
                               rows={3}
                               value={editDraft.description}
