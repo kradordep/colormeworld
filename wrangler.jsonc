@@ -9,6 +9,19 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/contact.vcf", "/tony.vcf", "/api/*"]
   },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "colormeworld-db",
+      "database_id": "b4386906-b7a6-438c-b588-479e8b19b99d"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "PHOTOS",
+      "bucket_name": "colormeworld-photos"
+    }
+  ],
   "observability": {
     "enabled": true
   }
