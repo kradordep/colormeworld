@@ -76,3 +76,12 @@
    - **Environment Variables:** Add any email API keys (e.g., `RESEND_API_KEY`) as encrypted Worker secrets.
 3. Under **Worker Settings → Domains & Routes**, bind `colormeworld.net` and `www.colormeworld.net` (Cloudflare automatically configures the DNS routes).
 4. Run end-to-end verification on mobile: test `tel:` link, `sms:` link, `.vcf` contact import on iOS/Android, Instagram link, and test quote form delivery to `quotes@colormeworld.net`.
+
+## Phase 5: Local SEO, Technical Cleanup & Lead Generation
+- [x] Enable Cloudflare **Always Use HTTPS** and fix `http://www.colormeworld.net` `522` timeout with a 1-hop `301` redirect to `https://colormeworld.net/`.
+- [ ] Set up and verify **Google Business Profile** (Service Area Business covering 12 Orange County cities, primary category: Painter, weekly before/after project photos) and launch a 1-click **Google Review** text flywheel with past clients (target: 15+ five-star reviews).
+- [ ] Claim and align **Nextdoor**, **Yelp**, and **Apple Business Connect** profiles with identical NAP (`Color Me World`, `(949) 350-1552`, `https://colormeworld.net/`).
+- [ ] Build dedicated **Service landing pages** (Kitchen Cabinet Refinishing, Interior House Painting, Trim & Doors Enamel Finishing) and top **Orange County City landing pages** (Irvine, Newport Beach, Costa Mesa, Huntington Beach, Tustin, Mission Viejo) with pre-rendered HTML and an expanded `sitemap.xml`.
+- [ ] Upload real before/after project photos with city and service captions via `/admin` and feature real Google Reviews on the homepage.
+- [ ] Elevate **"Text Photos for a Fast Ballpark Quote"** into a primary mobile hero CTA.
+- [ ] Run a 28-day **Google Search Console** follow-up check (target: January 21, 2027) to track non-brand Orange County impressions and clicks.
